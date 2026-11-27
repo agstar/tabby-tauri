@@ -13,6 +13,8 @@ Prebuilt packages are published on the [GitHub Releases page](https://github.com
 - Windows x64: NSIS installer (`-setup.exe`). The build is unsigned, so SmartScreen may show a warning.
 - Linux x64: `.AppImage` and `.deb` packages. Linux uses WebKitGTK 4.1 and is tested on Ubuntu 24.04.
 
+Each push to `tauri-app` also builds both packages as downloadable artifacts on the [Actions page](https://github.com/agstar/tabby-tauri/actions/workflows/release.yml). Tagged `v*` builds are published on the Releases page.
+
 Windows remains the primary target. The Linux package is an early preview and still has Windows-specific capability gaps such as native credential storage and native file dialogs.
 
 ## Why This Project
