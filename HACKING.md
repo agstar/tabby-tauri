@@ -96,6 +96,25 @@ node --test tests/tauri-renderer-ssh.test.mjs
 node --test tests/tauri-renderer-start-page.test.mjs
 ```
 
+## Packaging
+
+Windows release bundles use NSIS:
+
+```powershell
+cd tauri-app
+npm run build
+```
+
+Linux release bundles use WebKitGTK 4.1 and require the Tauri Linux prerequisites:
+
+```bash
+sudo apt-get install libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev libfuse2 patchelf xdg-utils
+cd tauri-app
+npm run build -- --bundles deb,appimage
+```
+
+The `Tauri Release` GitHub Actions workflow builds both platforms for tags matching `v*`. It publishes the NSIS installer and the Linux `.deb`/`.AppImage` assets to a prerelease. It also supports manual dispatch.
+
 ## Electron Cleanup
 
 `tabby-electron`, `tabby-uac` and `tabby-plugin-manager` have been removed from the build. Some Electron app-layer code and dependencies remain and are being removed in stages.

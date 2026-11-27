@@ -4,7 +4,16 @@
 
 Tabby Tauri is an unofficial **Tauri v2 + Rust** desktop port of [Tabby](https://tabby.sh). It keeps Tabby's Angular/xterm interface, tabs, themes, profiles and SSH/SFTP workflows, while moving system access from Electron and Node.js to explicit Tauri commands and Rust providers.
 
-This is an experimental Windows MVP. It is not an official Tabby release and is not affiliated with `tabby.sh` or [Eugeny/tabby](https://github.com/Eugeny/tabby).
+This is an experimental Windows-first MVP. It is not an official Tabby release and is not affiliated with `tabby.sh` or [Eugeny/tabby](https://github.com/Eugeny/tabby).
+
+## Downloads
+
+Prebuilt packages are published on the [GitHub Releases page](https://github.com/agstar/tabby-tauri/releases):
+
+- Windows x64: NSIS installer (`-setup.exe`). The build is unsigned, so SmartScreen may show a warning.
+- Linux x64: `.AppImage` and `.deb` packages. Linux uses WebKitGTK 4.1 and is tested on Ubuntu 24.04.
+
+Windows remains the primary target. The Linux package is an early preview and still has Windows-specific capability gaps such as native credential storage and native file dialogs.
 
 ## Why This Project
 
@@ -129,6 +138,13 @@ Build the release executable and Windows NSIS installer:
 ```powershell
 cd tauri-app
 npm run build
+```
+
+On Linux, build the `.deb` and `.AppImage` packages:
+
+```bash
+cd tauri-app
+npm run build -- --bundles deb,appimage
 ```
 
 Typical output paths:

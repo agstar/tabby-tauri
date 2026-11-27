@@ -15,6 +15,7 @@ import { getRootModule } from './app.module'
 
 interface TauriBootstrapData {
     platform?: string
+    arch?: string
     purpose?: string
     environment?: Record<string, string>
     os_release?: string
@@ -146,6 +147,14 @@ async function loadTauriBootstrapData (): Promise<any> {
         Object.assign(process.env, tauriData.environment)
         if (tauriData.os_release) {
             process.env.TABBY_OS_RELEASE = tauriData.os_release
+        }
+    }
+    if (tauriData?.platform && typeof process !== 'undefined') {
+        const platform = tauriData.platform === 'windows' ? 'win32' : tauriData.platform
+        const arch = tauriData.arch === 'x86_64' ? 'x64' : tauriData.arch === 'aarch64' ? 'arm64' : tauriData.arch
+        ;(process as any).platform = platform
+        if (arch) {
+            ;(process as any).arch = arch
         }
     }
     return {

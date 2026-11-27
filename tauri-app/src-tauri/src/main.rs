@@ -77,6 +77,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
 #[derive(Serialize)]
 struct BootstrapData {
     platform: &'static str,
+    arch: &'static str,
     bootstrap_component: &'static str,
     purpose: &'static str,
     environment: BTreeMap<String, String>,
@@ -111,7 +112,8 @@ struct PerfAutomationReport {
 #[tauri::command]
 fn bootstrap_data(app: tauri::AppHandle) -> BootstrapData {
     BootstrapData {
-        platform: "windows",
+        platform: std::env::consts::OS,
+        arch: std::env::consts::ARCH,
         bootstrap_component: "TauriTabbyBootstrapComponent",
         purpose: "tabby-tauri-angular-runtime",
         environment: std::env::vars().collect(),
@@ -126,6 +128,7 @@ fn shell_list() -> Vec<NativeShellEntry> {
     detect_windows_shells()
 }
 
+#[cfg(windows)]
 fn detect_windows_shells() -> Vec<NativeShellEntry> {
     let system_root = std::env::var("SystemRoot")
         .or_else(|_| std::env::var("WINDIR"))
@@ -157,6 +160,21 @@ fn detect_windows_shells() -> Vec<NativeShellEntry> {
             PathBuf::from(&system_root).join("System32").join("cmd.exe"),
         ),
     ]
+}
+
+#[cfg(not(windows))]
+fn detect_windows_shells() -> Vec<NativeShellEntry> {
+    let candidates = [
+        ("bash", "Bash", "/bin/bash"),
+        ("zsh", "Zsh", "/usr/bin/zsh"),
+        ("fish", "Fish", "/usr/bin/fish"),
+        ("sh", "Shell", "/bin/sh"),
+    ];
+    candidates
+        .into_iter()
+        .filter(|(_, _, command)| PathBuf::from(command).exists())
+        .map(|(id, name, command)| native_shell_entry(id, name, PathBuf::from(command)))
+        .collect()
 }
 
 fn native_shell_entry(id: &str, name: &str, command: PathBuf) -> NativeShellEntry {

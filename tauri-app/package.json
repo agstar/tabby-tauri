@@ -1,9 +1,10 @@
 {
   "name": "tabby-tauri",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "tauri": "tauri",
     "test": "node --test tests/*.test.mjs",
     "check:no-electron": "node scripts/check-no-electron-imports.mjs src && node scripts/check-tauri-node-electron-graph.mjs",
     "smoke:ssh-e2e": "node scripts/measure-ssh-acceptance.mjs",

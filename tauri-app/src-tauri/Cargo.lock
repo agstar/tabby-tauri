@@ -4340,7 +4340,7 @@ dependencies = [
 
 [[package]]
 name = "tabby-tauri"
-version = "0.0.0"
+version = "0.1.0"
 dependencies = [
  "aes 0.8.4",
  "base64 0.22.1",

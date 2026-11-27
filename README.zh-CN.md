@@ -4,7 +4,16 @@
 
 Tabby Tauri 是基于 [Tabby](https://tabby.sh) 的非官方 **Tauri v2 + Rust** 桌面移植版。它保留 Tabby 熟悉的 Angular/xterm 界面、标签页、主题、配置文件和 SSH/SFTP 工作流，同时把系统能力从 Electron/Node.js 迁移到明确的 Tauri command 和 Rust provider。
 
-这是一个实验性的 Windows MVP，不是 Tabby 官方发行版，也不隶属于 `tabby.sh` 或 [Eugeny/tabby](https://github.com/Eugeny/tabby)。
+这是一个实验性的 Windows 优先 MVP，不是 Tabby 官方发行版，也不隶属于 `tabby.sh` 或 [Eugeny/tabby](https://github.com/Eugeny/tabby)。
+
+## 下载
+
+预编译安装包发布在 [GitHub Releases 页面](https://github.com/agstar/tabby-tauri/releases)：
+
+- Windows x64：NSIS 安装包（`-setup.exe`）。当前未签名，SmartScreen 可能提示风险。
+- Linux x64：`.AppImage` 和 `.deb` 包。Linux 使用 WebKitGTK 4.1，目前以 Ubuntu 24.04 为主要测试环境。
+
+Windows 仍是主要目标平台。Linux 包属于早期预览，原生凭据存储、原生文件对话框等 Windows 特有能力尚未完整移植。
 
 ## 为什么做这个项目
 
@@ -129,6 +138,13 @@ npm run build:tabby-web
 ```powershell
 cd tauri-app
 npm run build
+```
+
+在 Linux 上构建 `.deb` 和 `.AppImage`：
+
+```bash
+cd tauri-app
+npm run build -- --bundles deb,appimage
 ```
 
 常见输出路径：
