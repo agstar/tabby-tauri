@@ -25,6 +25,7 @@ npm-debug.log
 
 builtin-plugins
 package-lock.json
+!tauri-app/package-lock.json
 yarn-error.log
 
 docs/api
