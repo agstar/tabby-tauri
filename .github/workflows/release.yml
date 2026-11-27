@@ -71,6 +71,13 @@ jobs:
       - name: Install workspace dependencies
         run: yarn install --frozen-lockfile --ignore-scripts
 
+      - name: Install renderer package dependencies
+        shell: bash
+        run: |
+          for package in app tabby-core tabby-settings tabby-terminal tabby-local tabby-ssh; do
+            (cd "$package" && yarn install --frozen-lockfile --ignore-scripts)
+          done
+
       - name: Install Tauri dependencies
         working-directory: tauri-app
         run: npm ci
