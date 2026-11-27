@@ -3,6 +3,7 @@ name: Tauri Release
 on:
   push:
     branches:
+      - master
       - tauri-app
     tags:
       - "v*"
@@ -83,7 +84,7 @@ jobs:
         run: npm ci
 
       - name: Build branch packages
-        if: github.ref == 'refs/heads/tauri-app'
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/tauri-app'
         uses: tauri-apps/tauri-action@v1
         with:
           projectPath: tauri-app

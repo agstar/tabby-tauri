@@ -13,7 +13,7 @@ Tabby Tauri 是基于 [Tabby](https://tabby.sh) 的非官方 **Tauri v2 + Rust**
 - Windows x64：NSIS 安装包（`-setup.exe`）。当前未签名，SmartScreen 可能提示风险。
 - Linux x64：`.AppImage` 和 `.deb` 包。Linux 使用 WebKitGTK 4.1，目前以 Ubuntu 24.04 为主要测试环境。
 
-每次推送到 `tauri-app` 分支，也会在 [Actions 页面](https://github.com/agstar/tabby-tauri/actions/workflows/release.yml) 生成可下载的两个平台构建产物。推送 `v*` 标签后，安装包会发布到 Releases 页面。
+每次推送到 `master` 或 `tauri-app` 分支，也会在 [Actions 页面](https://github.com/agstar/tabby-tauri/actions/workflows/release.yml) 生成可下载的两个平台构建产物。推送 `v*` 标签后，安装包会发布到 Releases 页面。
 
 Windows 仍是主要目标平台。Linux 包属于早期预览，原生凭据存储、原生文件对话框等 Windows 特有能力尚未完整移植。
 

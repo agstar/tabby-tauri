@@ -113,7 +113,7 @@ cd tauri-app
 npm run build -- --bundles deb,appimage
 ```
 
-The `Tauri Release` GitHub Actions workflow builds both platforms on every push to `tauri-app`; installers are available as workflow artifacts. Tags matching `v*` also publish the NSIS installer and Linux `.deb`/`.AppImage` assets to a prerelease. Manual dispatch requires the workflow file to exist on the repository's default branch.
+The `Tauri Release` GitHub Actions workflow builds both platforms on every push to `master` or `tauri-app`; installers are available as workflow artifacts. Tags matching `v*` also publish the NSIS installer and Linux `.deb`/`.AppImage` assets to a prerelease. Manual dispatch requires the workflow file to exist on the repository's default branch.
 
 ## Electron Cleanup
 
