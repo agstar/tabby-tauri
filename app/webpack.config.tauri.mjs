@@ -150,6 +150,8 @@ export default () => {
             rules: [
                 {
                     test: /\.(m?)js$/,
+                    // ansi-color uses an octal escape that Babel rejects in module mode.
+                    exclude: /node_modules[\\/]ansi-color[\\/]/,
                     loader: 'babel-loader',
                     options: {
                         plugins: [linkerPlugin],
